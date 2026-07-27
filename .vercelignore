@@ -1,0 +1,25 @@
+# Source and local tooling are public on GitHub but are not website assets.
+frontend/
+src-tauri/
+gamebar-widget/
+site/
+scripts/
+docs/
+.publish/
+artifacts/
+release/
+screenshots/
+dist/
+node_modules/
+.store-work/
+.tmp-gamebar-samples/
+store/
+
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+README.md
+LICENSE
+THIRD_PARTY_NOTICES.md
+.gitignore
+.vercelignore

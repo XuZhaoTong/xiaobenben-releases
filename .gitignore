@@ -1,1 +1,48 @@
-.vercel
+# Local and generated output
+node_modules/
+dist/
+release/
+artifacts/
+screenshots/
+designs/
+sites-preview/
+docs/
+.publish/
+.store-work/
+.tmp-gamebar-samples/
+.vercel/
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+src-tauri/resources/gamebar/*.msix
+src-tauri/resources/gamebar/*.cer
+src-tauri/resources/gamebar/dependencies/
+
+# UWP / Visual Studio
+gamebar-widget/bin/
+gamebar-widget/obj/
+gamebar-widget/AppPackages/
+*.user
+*.suo
+*.pfx
+*.p12
+*.cer
+
+# Microsoft Store packaging is no longer distributed
+store/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*password*
+*credential*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

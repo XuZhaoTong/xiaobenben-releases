@@ -1,0 +1,201 @@
+<Page
+    x:Class="XiaoBenBenGameBar.Widget1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XiaoBenBenGameBar"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Border Padding="14" Background="#EE080C12">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock
+                x:Name="AppNameText"
+                Foreground="#FFF5D8"
+                FontSize="21"
+                FontWeight="Bold"
+                Text="小本本" />
+            <TextBlock
+                x:Name="SubtitleText"
+                Margin="0,2,0,0"
+                Foreground="#AFC0CE"
+                FontSize="12"
+                Text="等待当前对局名单..." />
+        </StackPanel>
+
+        <Border Grid.Row="1" Height="1" Margin="0,12,0,10" Background="#6DB99046" />
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="270" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    x:Name="RosterTitle"
+                    Foreground="#F4CC76"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Text="本局玩家" />
+                <ListView
+                    x:Name="PlayerList"
+                    Grid.Row="1"
+                    Margin="0,8,0,0"
+                    Background="Transparent"
+                    IsItemClickEnabled="True"
+                    SelectionChanged="PlayerList_SelectionChanged"
+                    SelectionMode="Single">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="0,0,0,3" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="6,3"
+                                BorderBrush="#65B99046"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Background="#C20D1520">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="28" Height="28" CornerRadius="4" BorderBrush="#80B99046" BorderThickness="1">
+                                        <Image Source="{Binding AvatarSource}" Stretch="UniformToFill" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="6,0,5,0" VerticalAlignment="Center">
+                                        <TextBlock
+                                            Foreground="#FFF4DD"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            Text="{Binding RiotId}"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Foreground="#D4AA58" FontSize="9" Text="{Binding DisplayTeamLabel}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Foreground="{Binding LikesBrush}" FontSize="10" FontWeight="SemiBold" Text="{Binding Likes}" />
+                                        <TextBlock Foreground="#9DAFBE" FontSize="10" Text="{Binding UpSuffix}" />
+                                        <TextBlock Foreground="{Binding DislikesBrush}" FontSize="10" FontWeight="SemiBold" Text="{Binding Dislikes}" />
+                                        <TextBlock Foreground="#9DAFBE" FontSize="10" Text="{Binding DownSuffix}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="52" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="44" Height="44" CornerRadius="5" BorderBrush="#80B99046" BorderThickness="1" VerticalAlignment="Top">
+                        <Image x:Name="SelectedAvatar" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock
+                            x:Name="SelectedName"
+                            Foreground="#FFF5D8"
+                            FontSize="22"
+                            FontWeight="Bold"
+                            Text="选择一个玩家"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="SelectedMeta"
+                            Margin="0,3,0,0"
+                            Foreground="#AFC0CE"
+                            FontSize="13"
+                            Text="点左侧玩家查看历史评价。" />
+                    </StackPanel>
+                </Grid>
+                <Border Grid.Row="1" Height="1" Margin="0,10,0,10" Background="#4565B990" />
+                <ListView
+                    x:Name="HistoryList"
+                    Grid.Row="2"
+                    Background="Transparent"
+                    SelectionMode="None">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="0,0,0,8" />
+                            <Setter Property="MinHeight" Value="0" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="11,9"
+                                BorderBrush="#65B99046"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Background="#CC101923">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Foreground="#F4CC76"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            Text="{Binding DisplayLabel}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Foreground="#AFC0CE"
+                                            FontSize="12"
+                                            Text="{Binding VoteText}" />
+                                    </Grid>
+                                    <TextBlock
+                                        Margin="0,5,0,0"
+                                        Foreground="#E9F0F6"
+                                        FontSize="13"
+                                        Text="{Binding Text}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Grid>
+
+        <TextBlock
+            x:Name="StatusText"
+            Grid.Row="3"
+            Margin="0,10,0,0"
+            Foreground="#8FA1AF"
+            FontSize="11"
+            Text="按 Win+G 打开查看；无需固定，避免挡视野。" />
+    </Grid>
+    </Border>
+</Page>

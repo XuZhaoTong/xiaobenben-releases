@@ -62,6 +62,9 @@
   });
 
   if (currentLocale !== "zh-CN" || root.dataset.autoLocale !== "true") return;
+  const userAgent = String(navigator.userAgent || "");
+  if (navigator.webdriver || document.prerendering) return;
+  if (/bot|crawler|spider|crawling|slurp|preview|google-inspectiontool|googleother|facebookexternalhit|twitterbot|linkedinbot|pinterest|whatsapp|telegram|discord|embedly|lighthouse|pagespeed|headlesschrome/i.test(userAgent)) return;
   const preferred = readStoredLocale() || resolveLocale(navigator.languages?.length ? navigator.languages : [navigator.language]);
   if (preferred !== currentLocale) window.location.replace(pathFor(preferred));
 })();

@@ -1,0 +1,15 @@
+{
+  "name": "xiaobenben-local-tooling",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Reproducible local tooling for XiaoBenBen's public site and product screenshots.",
+  "scripts": {
+    "site:assets": "node scripts/capture-site-reencounter-screenshots.cjs",
+    "site:build": "node scripts/build-public-site.mjs",
+    "site:verify": "node scripts/verify-public-site.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1",
+    "sharp": "0.34.5"
+  }
+}

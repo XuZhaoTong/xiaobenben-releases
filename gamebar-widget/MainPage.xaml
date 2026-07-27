@@ -1,0 +1,84 @@
+﻿<Page
+    x:Class="XiaoBenBenGameBar.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XiaoBenBenGameBar"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="#EE080C12"
+    mc:Ignorable="d">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock
+                Foreground="#FFF5D8"
+                FontSize="20"
+                FontWeight="Bold"
+                Text="小本本" />
+            <TextBlock
+                x:Name="SubtitleText"
+                Margin="0,2,0,0"
+                Foreground="#AFC0CE"
+                FontSize="12"
+                Text="等待当前对局名单..." />
+        </StackPanel>
+
+        <Border Grid.Row="1" Height="1" Margin="0,8,0,8" Background="#6DB99046" />
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer
+                Grid.Column="0"
+                VerticalScrollBarVisibility="Hidden">
+                <StackPanel x:Name="PlayerStack" />
+            </ScrollViewer>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel>
+                    <TextBlock
+                        x:Name="SelectedName"
+                        Foreground="#FFF5D8"
+                    FontSize="20"
+                        FontWeight="Bold"
+                        Text="选择一个玩家"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="SelectedMeta"
+                        Margin="0,4,0,0"
+                        Foreground="#AFC0CE"
+                        FontSize="13"
+                        Text="点左侧玩家查看历史评价。" />
+                </StackPanel>
+                <Border Grid.Row="1" Height="1" Margin="0,10,0,10" Background="#4565B990" />
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="HistoryStack" />
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <TextBlock
+            x:Name="StatusText"
+            Grid.Row="3"
+            Margin="0,6,0,0"
+            Foreground="#8FA1AF"
+            FontSize="10"
+            Text="按 Win+G 打开查看；无需固定，避免挡视野。" />
+    </Grid>
+</Page>

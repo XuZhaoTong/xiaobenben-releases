@@ -1,0 +1,3415 @@
+:root {
+  --xb-bg: #03070c;
+  --xb-void: #010306;
+  --xb-panel: rgba(12, 18, 26, 0.96);
+  --xb-panel-2: rgba(18, 27, 38, 0.93);
+  --xb-gold: #c89038;
+  --xb-gold-soft: #e2be72;
+  --xb-gold-bright: #f7ddb0;
+  --xb-cyan: #29e5d4;
+  --xb-cyan-dim: rgba(41, 229, 212, 0.18);
+  --xb-red: #e15a54;
+  --xb-red-dim: rgba(225, 90, 84, 0.22);
+  --xb-text: #fff3df;
+  --xb-muted: #a8b8c8;
+  --xb-line: rgba(218, 164, 74, 0.42);
+  --xb-line-soft: rgba(218, 164, 74, 0.22);
+  --xb-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.app-body {
+  color: var(--xb-text);
+  background: #010306;
+  font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+}
+
+.app-frame {
+  grid-template-rows: 40px minmax(0, 1fr);
+  border: 2px solid rgba(202, 145, 57, 0.78);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.58)),
+    url("./assets/ui-metal-bg.png") center / cover no-repeat,
+    radial-gradient(circle at 24% 0%, rgba(226, 178, 91, 0.1), transparent 30%),
+    radial-gradient(circle at 86% 8%, rgba(41, 229, 212, 0.12), transparent 26%),
+    #02050a;
+  background-blend-mode: normal, soft-light, normal, normal, normal;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 164, 0.1),
+    inset 0 0 80px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.86);
+}
+
+.window-titlebar {
+  height: 40px;
+  padding: 0 8px 0 13px;
+  border-bottom: 1px solid rgba(216, 162, 77, 0.42);
+  background:
+    linear-gradient(180deg, rgba(30, 23, 22, 0.96), rgba(8, 10, 14, 0.98)),
+    linear-gradient(90deg, rgba(226, 178, 91, 0.14), transparent 28%, rgba(41, 229, 212, 0.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 239, 183, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.window-title {
+  gap: 9px;
+  color: rgba(255, 244, 220, 0.94);
+  font-size: 14px;
+  text-shadow: 0 1px 0 #000;
+}
+
+.window-title img {
+  width: 27px;
+  height: 27px;
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 7px rgba(230, 174, 80, 0.32));
+}
+
+.window-actions button {
+  width: 38px;
+  height: 30px;
+  border-radius: 5px;
+  color: rgba(246, 221, 174, 0.86);
+  font-size: 16px;
+}
+
+.window-actions button:hover {
+  border-color: rgba(230, 178, 86, 0.48);
+  background: linear-gradient(180deg, rgba(78, 55, 26, 0.8), rgba(28, 20, 16, 0.85));
+}
+
+.app-shell {
+  grid-template-columns: 252px minmax(0, 1fr);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.66), transparent 18%, rgba(0, 0, 0, 0.56)),
+    radial-gradient(circle at 83% 7%, rgba(41, 229, 212, 0.12), transparent 26%),
+    radial-gradient(circle at 18% 0%, rgba(226, 178, 91, 0.12), transparent 32%),
+    url("./assets/ui-fantasy-material.png") center / cover no-repeat,
+    #02060b;
+}
+
+.app-shell::before {
+  background:
+    linear-gradient(90deg, rgba(218, 164, 74, 0.12) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(41, 229, 212, 0.06) 1px, transparent 1px),
+    url("./assets/ui-metal-bg.png") center / cover no-repeat;
+  background-size: 148px 148px, 148px 148px, cover;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+}
+
+.app-shell::after {
+  inset: 11px;
+  border: 1px solid rgba(218, 164, 74, 0.22);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.72),
+    inset 0 0 84px rgba(0, 0, 0, 0.46);
+}
+
+.rail {
+  width: auto;
+  padding: 18px 15px 16px;
+  border-right: 1px solid rgba(218, 164, 74, 0.66);
+  background:
+    linear-gradient(180deg, rgba(7, 8, 9, 0.52), rgba(2, 4, 7, 0.84)),
+    url("./assets/ui-metal-bg.png") 11% center / auto 128% no-repeat,
+    linear-gradient(180deg, rgba(22, 23, 23, 0.98), rgba(4, 6, 9, 0.99)),
+    radial-gradient(circle at 44% 6%, rgba(226, 178, 91, 0.16), transparent 26%),
+    linear-gradient(90deg, rgba(111, 76, 35, 0.22), transparent 54%);
+  background-blend-mode: normal, soft-light, normal, normal, normal;
+  box-shadow:
+    inset -1px 0 0 rgba(41, 229, 212, 0.1),
+    inset 0 0 0 1px rgba(255, 238, 174, 0.055),
+    inset 0 0 78px rgba(0, 0, 0, 0.78),
+    22px 0 58px rgba(0, 0, 0, 0.48);
+}
+
+.rail::before {
+  inset: 11px 10px;
+  border: 1px solid rgba(218, 164, 74, 0.36);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.08), transparent 18%, rgba(0, 0, 0, 0.28)),
+    url("./assets/ui-fantasy-material.png") 8% center / auto 112% no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028), transparent 40%),
+    radial-gradient(circle at 50% 0%, rgba(218, 164, 74, 0.08), transparent 34%);
+  background-blend-mode: normal, soft-light, normal, normal;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.58),
+    inset 0 0 54px rgba(0, 0, 0, 0.58);
+}
+
+.brand {
+  gap: 7px;
+  padding: 12px 0 24px;
+  margin: 0 2px 4px;
+  border: 1px solid rgba(226, 182, 96, 0.2);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.055), transparent 34%),
+    radial-gradient(circle at 50% 0%, rgba(218, 164, 74, 0.13), transparent 38%),
+    rgba(0, 0, 0, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.06),
+    inset 0 0 34px rgba(0, 0, 0, 0.36);
+}
+
+.brand img {
+  width: 124px;
+  height: 124px;
+  filter:
+    drop-shadow(0 18px 20px rgba(0, 0, 0, 0.76))
+    drop-shadow(0 0 13px rgba(232, 180, 87, 0.22));
+}
+
+.brand strong {
+  display: block;
+  margin-top: -4px;
+  color: #fff4d8;
+  font-size: 31px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow:
+    0 2px 0 #000,
+    0 0 14px rgba(226, 178, 91, 0.22);
+}
+
+.brand span {
+  display: block;
+  margin-top: 1px;
+  color: #d4a45a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  letter-spacing: 5px;
+  line-height: 1;
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(226, 178, 91, 0.18);
+}
+
+.brand span::after {
+  content: "";
+  display: block;
+  width: 112px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(218, 164, 74, 0.76), transparent);
+  box-shadow: 0 0 10px rgba(218, 164, 74, 0.24);
+}
+
+.brand::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(226, 190, 114, 0.75);
+  background: rgba(41, 229, 212, 0.48);
+  box-shadow:
+    0 0 0 3px rgba(12, 18, 26, 0.9),
+    0 0 12px rgba(41, 229, 212, 0.26);
+}
+
+nav {
+  gap: 12px;
+}
+
+.nav-item {
+  min-height: 50px;
+  padding: 0 18px 0 54px;
+  border: 1px solid rgba(218, 164, 74, 0.28);
+  border-radius: 6px;
+  color: rgba(255, 242, 220, 0.92);
+  font-size: 17px;
+  background:
+    linear-gradient(180deg, rgba(23, 32, 44, 0.95), rgba(6, 10, 16, 0.97)),
+    linear-gradient(90deg, rgba(218, 164, 74, 0.08), transparent 58%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 237, 178, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 12px 22px rgba(0, 0, 0, 0.22);
+}
+
+.nav-item::before {
+  left: 14px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background:
+    image-set(
+      url("./assets/nav-games.png") 1x,
+      url("./assets/nav-games@2x.png") 2x
+    )
+    center / contain no-repeat;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.65),
+    0 0 12px rgba(226, 178, 91, 0.08);
+}
+
+.nav-item[data-view="players"]::before {
+  background-image:
+    image-set(
+      url("./assets/nav-players.png") 1x,
+      url("./assets/nav-players@2x.png") 2x
+    );
+}
+
+.nav-item.active {
+  color: #fff5dd;
+  border-color: rgba(244, 204, 118, 0.96);
+  background:
+    linear-gradient(180deg, rgba(173, 121, 46, 0.96), rgba(73, 49, 21, 0.98)),
+    radial-gradient(circle at 92% 50%, rgba(255, 228, 150, 0.3), transparent 34%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 176, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.78),
+    0 16px 28px rgba(0, 0, 0, 0.28),
+    0 0 18px rgba(226, 178, 91, 0.1);
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 1px solid rgba(244, 204, 118, 0.95);
+  border-right: 1px solid rgba(244, 204, 118, 0.95);
+  background: linear-gradient(135deg, rgba(162, 111, 42, 0.96), rgba(80, 52, 21, 0.96));
+}
+
+.rail-status {
+  min-height: 124px;
+  margin-top: auto;
+  padding: 15px 16px;
+  border: 1px solid rgba(218, 164, 74, 0.42);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(20, 28, 39, 0.95), rgba(4, 7, 12, 0.97)),
+    radial-gradient(circle at 22% 25%, rgba(226, 178, 91, 0.16), transparent 48%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.78),
+    0 18px 34px rgba(0, 0, 0, 0.3);
+}
+
+.rail-status strong {
+  display: inline-grid;
+  place-items: center;
+  min-width: 74px;
+  min-height: 42px;
+  margin-top: 12px;
+  border: 1px solid rgba(226, 190, 114, 0.62);
+  border-radius: 5px;
+  color: #fff5d8;
+  font-size: 20px;
+  background: linear-gradient(180deg, rgba(30, 25, 18, 0.95), rgba(5, 8, 12, 0.98));
+  text-shadow: 0 0 10px rgba(226, 178, 91, 0.26);
+  box-shadow: inset 0 0 18px rgba(226, 178, 91, 0.12);
+}
+
+.rail-settings {
+  border-color: rgba(218, 164, 74, 0.5);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(22, 33, 45, 0.82), rgba(3, 7, 12, 0.9)),
+    radial-gradient(circle at 18% 0%, rgba(218, 164, 74, 0.14), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.08),
+    inset 0 0 24px rgba(0, 0, 0, 0.42);
+}
+
+.rail-settings h2 {
+  color: #fff3d8;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.72);
+}
+
+.setting-row {
+  color: rgba(214, 224, 231, 0.9);
+}
+
+.help-tip {
+  border-color: rgba(244, 204, 118, 0.58);
+  color: #f4cc76;
+  background: rgba(14, 20, 28, 0.74);
+  box-shadow: inset 0 0 8px rgba(244, 204, 118, 0.08);
+}
+
+.help-tip::after {
+  border-color: rgba(244, 204, 118, 0.5);
+  color: rgba(234, 241, 246, 0.94);
+  background:
+    linear-gradient(180deg, rgba(20, 28, 38, 0.98), rgba(4, 8, 13, 0.98));
+}
+
+.main {
+  position: relative;
+  padding: 28px 26px 24px;
+  gap: 15px;
+}
+
+.main::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 24px;
+  right: 22px;
+  top: 78px;
+  height: 42px;
+  background:
+    linear-gradient(90deg, transparent, rgba(226, 190, 114, 0.42), transparent) center top / 72% 1px no-repeat,
+    linear-gradient(90deg, transparent 0 34%, rgba(41, 229, 212, 0.22) 50%, transparent 66%) center 10px / 62% 1px no-repeat,
+    radial-gradient(ellipse at 50% 0%, rgba(226, 190, 114, 0.12), transparent 58%);
+  opacity: 0.9;
+}
+
+.topbar {
+  min-height: 62px;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(290px, 450px);
+}
+
+.topbar p {
+  display: none;
+}
+
+.page-mark {
+  border-color: rgba(226, 190, 114, 0.56);
+  background:
+    linear-gradient(180deg, rgba(34, 43, 54, 0.94), rgba(6, 10, 16, 0.96)),
+    radial-gradient(circle at 50% 45%, rgba(226, 178, 91, 0.18), transparent 42%);
+}
+
+.topbar h1 {
+  color: #fff3df;
+  font-size: 34px;
+  text-shadow:
+    0 2px 0 #000,
+    0 0 18px rgba(226, 178, 91, 0.18);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 74px;
+  right: 20px;
+  bottom: -8px;
+  height: 1px;
+  background:
+    linear-gradient(90deg, rgba(218, 164, 74, 0.75), rgba(41, 229, 212, 0.28), transparent);
+  box-shadow: 0 0 12px rgba(218, 164, 74, 0.16);
+}
+
+.top-tools input,
+.settings-popover input {
+  height: 46px;
+  border: 1px solid rgba(226, 190, 114, 0.3);
+  border-radius: 7px;
+  color: var(--xb-text);
+  background:
+    linear-gradient(90deg, rgba(226, 190, 114, 0.08), transparent 20%, transparent 80%, rgba(41, 229, 212, 0.05)),
+    linear-gradient(180deg, rgba(2, 6, 11, 0.95), rgba(0, 2, 6, 0.98)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.08), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.88),
+    inset 0 0 24px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(0, 0, 0, 0.58);
+}
+
+.add-record-button {
+  height: 46px;
+}
+
+.copy-name {
+  border-color: rgba(218, 164, 74, 0.36);
+  color: rgba(196, 207, 216, 0.88);
+  background:
+    linear-gradient(180deg, rgba(20, 29, 41, 0.92), rgba(5, 9, 15, 0.96)),
+    radial-gradient(circle at 50% 0%, rgba(218, 164, 74, 0.12), transparent 58%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72);
+}
+
+.copy-name:hover,
+.copy-name:focus-visible {
+  color: #fff3df;
+  border-color: rgba(244, 204, 118, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.16),
+    0 0 14px rgba(218, 164, 74, 0.14);
+}
+
+.view {
+  grid-template-columns: minmax(330px, 374px) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.list-panel,
+.detail-panel,
+.settings-popover,
+.postgame-panel,
+.ingame-panel,
+.overlay-editor,
+.auto-save-editor {
+  position: relative;
+  border: 1px solid rgba(232, 190, 104, 0.62);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(16, 23, 32, 0.74), rgba(3, 6, 10, 0.86)),
+    url("./assets/ui-metal-bg.png") center / cover no-repeat,
+    linear-gradient(180deg, rgba(22, 31, 43, 0.91), rgba(6, 10, 16, 0.97)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.1), transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(218, 164, 74, 0.12), transparent 35%);
+  background-blend-mode: normal, soft-light, normal, normal, normal;
+  outline: 1px solid rgba(0, 0, 0, 0.78);
+  outline-offset: -5px;
+  box-shadow:
+    var(--xb-shadow),
+    inset 0 1px 0 rgba(255, 238, 174, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(255, 234, 166, 0.07),
+    inset 0 0 54px rgba(0, 0, 0, 0.36);
+}
+
+.list-panel::before,
+.detail-panel::before,
+.postgame-panel::before,
+.ingame-panel::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(218, 164, 74, 0.13);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 36px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(0, 0, 0, 0.34);
+}
+
+.list-panel::after,
+.detail-panel::after,
+.postgame-panel::after,
+.ingame-panel::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 7px;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, rgba(232, 190, 104, 0.8) 0 22px, transparent 22px) left top / 72px 1px no-repeat,
+    linear-gradient(180deg, rgba(232, 190, 104, 0.8) 0 22px, transparent 22px) left top / 1px 72px no-repeat,
+    linear-gradient(270deg, rgba(232, 190, 104, 0.62) 0 22px, transparent 22px) right top / 72px 1px no-repeat,
+    linear-gradient(180deg, rgba(232, 190, 104, 0.62) 0 22px, transparent 22px) right top / 1px 72px no-repeat,
+    linear-gradient(90deg, rgba(232, 190, 104, 0.5) 0 18px, transparent 18px) left bottom / 58px 1px no-repeat,
+    linear-gradient(0deg, rgba(232, 190, 104, 0.5) 0 18px, transparent 18px) left bottom / 1px 58px no-repeat,
+    linear-gradient(270deg, rgba(232, 190, 104, 0.56) 0 18px, transparent 18px) right bottom / 58px 1px no-repeat,
+    linear-gradient(0deg, rgba(232, 190, 104, 0.56) 0 18px, transparent 18px) right bottom / 1px 58px no-repeat;
+  opacity: 0.72;
+  z-index: 1;
+}
+
+.list-panel > *,
+.detail-panel > *,
+.postgame-panel > *,
+.ingame-panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+.list-panel,
+.detail-panel {
+  padding: 17px 20px;
+}
+
+.panel-head h2,
+.detail-head h2 {
+  color: #fff3df;
+  font-size: 24px;
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(226, 178, 91, 0.16);
+}
+
+.panel-head,
+.detail-head {
+  position: relative;
+  min-height: 38px;
+  padding: 1px 6px 12px;
+  border-bottom: 1px solid rgba(218, 164, 74, 0.18);
+}
+
+.panel-head::before,
+.detail-head::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -3px;
+  height: 34px;
+  border-radius: 5px 5px 0 0;
+  background:
+    linear-gradient(90deg, rgba(226, 190, 114, 0.18), transparent 30%, transparent 70%, rgba(41, 229, 212, 0.08)),
+    linear-gradient(180deg, rgba(255, 238, 174, 0.08), transparent 60%);
+  opacity: 0.74;
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
+
+.panel-head::after,
+.detail-head::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background:
+    linear-gradient(90deg, rgba(232, 190, 104, 0.72), rgba(41, 229, 212, 0.2), transparent 78%);
+  box-shadow: 0 0 12px rgba(226, 178, 91, 0.12);
+}
+
+.panel-head span,
+.detail-head span,
+.player-line small,
+.record-row small,
+.vote-player small {
+  color: rgba(180, 194, 207, 0.88);
+}
+
+.game-list,
+.record-list,
+.history-list,
+.roster-group-grid,
+.vote-player-grid {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(218, 164, 74, 0.58) rgba(3, 6, 10, 0.4);
+}
+
+.game-list::-webkit-scrollbar,
+.record-list::-webkit-scrollbar,
+.history-list::-webkit-scrollbar,
+.roster-group-grid::-webkit-scrollbar,
+.vote-player-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.game-list::-webkit-scrollbar-thumb,
+.record-list::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb,
+.roster-group-grid::-webkit-scrollbar-thumb,
+.vote-player-grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(226, 190, 114, 0.7), rgba(113, 76, 31, 0.8));
+}
+
+.game-row,
+.record-row,
+.detail-player,
+.vote-player,
+.history-item,
+.timeline-item {
+  border: 1px solid rgba(218, 164, 74, 0.34);
+  border-radius: 7px;
+  color: var(--xb-text);
+  background:
+    linear-gradient(180deg, rgba(255, 244, 210, 0.045), transparent 17%),
+    linear-gradient(180deg, rgba(255, 238, 174, 0.035), transparent 30%),
+    linear-gradient(180deg, rgba(22, 31, 43, 0.96), rgba(8, 13, 21, 0.98)),
+    linear-gradient(90deg, rgba(218, 164, 74, 0.07), transparent 56%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.11),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.38),
+    0 12px 24px rgba(0, 0, 0, 0.22);
+  transition:
+    border-color 120ms ease,
+    background 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.game-row:hover,
+.record-row:hover,
+.detail-player:hover,
+.vote-player:hover,
+.timeline-item.is-jumpable:hover {
+  border-color: rgba(232, 190, 104, 0.62);
+  background:
+    linear-gradient(180deg, rgba(255, 244, 210, 0.06), transparent 18%),
+    linear-gradient(180deg, rgba(255, 238, 174, 0.05), transparent 30%),
+    linear-gradient(180deg, rgba(27, 38, 52, 0.98), rgba(8, 13, 21, 0.98)),
+    linear-gradient(90deg, rgba(218, 164, 74, 0.12), transparent 58%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.76),
+    0 14px 26px rgba(0, 0, 0, 0.26);
+  transform: translateY(-1px);
+}
+
+.detail-player.unidentified,
+.vote-player.unidentified {
+  cursor: pointer;
+  opacity: 0.72;
+}
+.detail-player.unidentified:hover,
+.vote-player.unidentified:hover {
+  transform: none;
+  border-color: rgba(218, 164, 74, 0.34);
+}
+
+.game-row.selected,
+.record-row.selected,
+.detail-player.selected,
+.vote-player.selected,
+.history-item.current {
+  border-color: rgba(244, 204, 118, 0.96);
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.08), transparent 18%),
+    linear-gradient(90deg, rgba(255, 219, 135, 0.1), transparent 62%),
+    linear-gradient(180deg, rgba(76, 53, 23, 0.95), rgba(12, 18, 28, 0.98)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.14), transparent 30%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.84),
+    inset 0 0 0 1px rgba(244, 204, 118, 0.1),
+    0 14px 26px rgba(0, 0, 0, 0.27),
+    0 0 22px rgba(218, 164, 74, 0.13);
+}
+
+.game-row strong,
+.record-row strong,
+.detail-player strong,
+.vote-player strong {
+  color: #fff2dd;
+  text-shadow: 0 1px 0 #000;
+}
+
+.game-roster {
+  min-height: 26px;
+}
+
+.tiny-portrait,
+.portrait {
+  border: 1px solid rgba(226, 190, 114, 0.62);
+  border-radius: 5px;
+  background: #050910 var(--portrait-image) var(--portrait-position) / var(--portrait-size) no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.68),
+    0 0 10px rgba(218, 164, 74, 0.08);
+}
+
+.tiny-portrait img,
+.portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.record-row.no-avatar {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.record-row.no-avatar > span {
+  grid-column: 1;
+}
+
+.detail-panel {
+  grid-template-rows: auto minmax(306px, 0.98fr) minmax(216px, 0.68fr);
+  gap: 14px;
+}
+
+.detail-roster.roster-v5 {
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  overflow: hidden;
+}
+
+.roster-group {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(218, 164, 74, 0.32);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.035), transparent 22%),
+    linear-gradient(180deg, rgba(8, 14, 22, 0.78), rgba(3, 6, 11, 0.74)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.08), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.07),
+    inset 0 0 22px rgba(0, 0, 0, 0.28);
+}
+
+.roster-group-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 244, 221, 0.94);
+}
+
+.roster-group-title span {
+  color: rgba(180, 194, 207, 0.9);
+}
+
+.roster-group-grid {
+  display: grid;
+  gap: 8px;
+  grid-auto-rows: minmax(42px, auto);
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.detail-player {
+  min-height: 42px;
+  padding: 4px 8px;
+  gap: 8px;
+}
+
+.roster-v5 .detail-player .portrait {
+  width: 34px;
+  height: 34px;
+}
+
+.roster-v5 .detail-player strong {
+  font-size: 14px;
+}
+
+.roster-v5 .detail-player small {
+  font-size: 12px;
+}
+
+.rating-editor.auto-save-editor {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) minmax(280px, 0.78fr);
+  grid-template-areas:
+    "player player"
+    "vote history"
+    "comment history"
+    "status history";
+  gap: 10px 12px;
+  padding: 12px;
+}
+
+.rating-editor .editor-player {
+  grid-area: player;
+  min-height: 30px;
+}
+
+.rating-editor .vote-toggle {
+  grid-area: vote;
+}
+
+.rating-editor .comment-box {
+  grid-area: comment;
+}
+
+.rating-editor .editor-history {
+  grid-area: history;
+}
+
+.rating-editor .overlay-status {
+  grid-area: status;
+}
+
+.rating-editor.is-empty {
+  display: grid;
+  place-items: center;
+}
+
+.editor-player {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.editor-player strong {
+  min-width: 0;
+  color: #fff2dd;
+  font-size: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-player span {
+  flex: none;
+  color: rgba(180, 194, 207, 0.92);
+}
+
+.vote-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.vote-choice {
+  min-height: 70px;
+  border: 1px solid rgba(218, 164, 74, 0.34);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(16, 24, 34, 0.95), rgba(4, 8, 14, 0.98)),
+    radial-gradient(circle at 50% 45%, rgba(218, 164, 74, 0.1), transparent 46%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.76);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease,
+    transform 120ms ease;
+}
+
+.vote-choice:hover {
+  transform: translateY(-1px);
+  border-color: rgba(232, 190, 104, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.76),
+    0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.vote-choice .vote-icon {
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.58));
+}
+
+.vote-choice.up.active {
+  border-color: rgba(41, 229, 212, 0.94);
+  background:
+    linear-gradient(180deg, rgba(12, 55, 52, 0.86), rgba(4, 12, 17, 0.96)),
+    radial-gradient(circle at 50% 48%, rgba(41, 229, 212, 0.18), transparent 44%);
+  box-shadow:
+    inset 0 0 0 1px rgba(41, 229, 212, 0.18),
+    0 0 22px rgba(41, 229, 212, 0.16);
+}
+
+.vote-choice.down.active {
+  border-color: rgba(225, 90, 84, 0.78);
+  background:
+    linear-gradient(180deg, rgba(76, 28, 28, 0.86), rgba(8, 10, 16, 0.96)),
+    radial-gradient(circle at 50% 48%, rgba(225, 90, 84, 0.2), transparent 44%);
+  box-shadow:
+    inset 0 0 0 1px rgba(225, 90, 84, 0.14),
+    0 0 20px rgba(225, 90, 84, 0.12);
+}
+
+.comment-box {
+  display: grid;
+  gap: 7px;
+  color: rgba(210, 221, 230, 0.88);
+}
+
+.comment-box textarea,
+.rating-editor textarea,
+.overlay-editor textarea {
+  min-height: 70px;
+  max-height: 82px;
+  border: 1px solid rgba(148, 179, 190, 0.24);
+  border-radius: 7px;
+  color: var(--xb-text);
+  background:
+    linear-gradient(180deg, rgba(2, 6, 11, 0.94), rgba(0, 2, 6, 0.97)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.08), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    inset 0 0 20px rgba(0, 0, 0, 0.55);
+}
+
+.history-panel {
+  min-height: 0;
+  border: 1px solid rgba(218, 164, 74, 0.2);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(4, 8, 14, 0.76), rgba(2, 4, 8, 0.78)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.05), transparent 44%);
+}
+
+.history-title {
+  color: #fff3df;
+}
+
+.history-list {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 11px 12px;
+}
+
+.history-item p,
+.timeline-item p {
+  color: rgba(230, 236, 242, 0.9);
+}
+
+.app-status,
+.overlay-status {
+  color: rgba(41, 229, 212, 0.96);
+  min-height: 18px;
+}
+
+.primary,
+#save-hotkey {
+  border: 1px solid rgba(244, 204, 118, 0.72);
+  color: #fff5dd;
+  background:
+    linear-gradient(180deg, rgba(173, 121, 46, 0.98), rgba(77, 51, 21, 0.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.settings-popover {
+  position: absolute;
+  right: 26px;
+  top: 82px;
+  z-index: 20;
+  width: min(520px, calc(100% - 52px));
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  grid-auto-rows: auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.settings-popover[hidden] {
+  display: none;
+}
+
+.settings-popover div {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 5px;
+}
+
+.settings-popover span {
+  display: block;
+  color: rgba(191, 203, 214, 0.92);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.settings-popover input {
+  min-width: 0;
+}
+
+.settings-popover #save-hotkey {
+  height: 46px;
+}
+
+.overlay-body,
+#overlay-root {
+  background: transparent;
+}
+
+.overlay-shell-v2 {
+  padding: 0;
+}
+
+.postgame-panel,
+.ingame-panel {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(18, 27, 38, 0.72), rgba(4, 8, 14, 0.88)),
+    url("./assets/ui-metal-bg.png") center / cover no-repeat,
+    linear-gradient(180deg, rgba(18, 27, 38, 0.88), rgba(4, 8, 14, 0.93)),
+    radial-gradient(circle at 86% 6%, rgba(41, 229, 212, 0.12), transparent 30%),
+    radial-gradient(circle at 8% 94%, rgba(218, 164, 74, 0.16), transparent 34%);
+  background-blend-mode: normal, soft-light, normal, normal, normal;
+  backdrop-filter: blur(9px);
+}
+
+.overlay-drag-region {
+  min-height: 70px;
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(218, 164, 74, 0.26);
+  background:
+    linear-gradient(90deg, rgba(218, 164, 74, 0.1), transparent 46%, rgba(41, 229, 212, 0.08)),
+    linear-gradient(180deg, rgba(18, 26, 36, 0.82), rgba(7, 11, 18, 0.78));
+}
+
+.overlay-drag-region h2 {
+  font-size: 28px;
+  color: #fff3df;
+  text-shadow: 0 2px 0 #000, 0 0 16px rgba(226, 178, 91, 0.15);
+}
+
+.overlay-drag-region .close,
+.floating-close {
+  border: 1px solid rgba(218, 164, 74, 0.24);
+  background: rgba(22, 31, 43, 0.9);
+  color: #fff3df;
+}
+
+.overlay-content-v2 {
+  height: calc(100% - 70px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 410px);
+  gap: 14px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.overlay-teams {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  overflow: hidden;
+}
+
+.overlay-teams .vote-group {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 10px;
+  border: 1px solid rgba(218, 164, 74, 0.25);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.035), transparent 28%),
+    linear-gradient(180deg, rgba(8, 14, 22, 0.72), rgba(3, 6, 11, 0.68)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.07), transparent 45%);
+}
+
+.vote-group-title {
+  color: rgba(255, 244, 221, 0.94);
+}
+
+.overlay-teams .vote-player-grid {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: 58px;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.postgame-panel .vote-player,
+.ingame-panel .vote-player,
+.vote-player {
+  min-height: 58px;
+  grid-template-columns: 44px minmax(0, 1fr) 34px;
+  gap: 9px;
+  padding: 7px 9px;
+}
+
+.postgame-panel .vote-player .portrait,
+.ingame-panel .vote-player .portrait,
+.vote-player .portrait {
+  width: 44px;
+  height: 44px;
+}
+
+.postgame-panel .vote-player > .vote,
+.ingame-panel .vote-player > .vote,
+.vote-player > .vote {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  justify-self: end;
+  align-self: center;
+}
+
+.postgame-panel .vote-player > .vote .vote-icon,
+.ingame-panel .vote-player > .vote .vote-icon,
+.vote-player > .vote .vote-icon {
+  width: 28px;
+  height: 28px;
+  filter:
+    drop-shadow(0 4px 6px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 4px rgba(230, 180, 86, 0.16));
+}
+
+.overlay-editor {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) 18px;
+  gap: 10px;
+  padding: 12px;
+}
+
+.overlay-editor .editor-player {
+  min-height: 30px;
+}
+
+.overlay-editor .vote-toggle {
+  min-height: 72px;
+}
+
+.overlay-editor textarea {
+  width: 100%;
+  resize: none;
+}
+
+.overlay-editor .history-panel {
+  min-height: 0;
+}
+
+.overlay-editor .history-list {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.loading-screen {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.44)),
+    url("./assets/loading-bg.png") center / cover no-repeat;
+}
+
+.loading-card {
+  border-color: rgba(218, 164, 74, 0.5);
+  background:
+    linear-gradient(180deg, rgba(11, 17, 25, 0.42), rgba(3, 6, 11, 0.76));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.08),
+    0 22px 40px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 1120px) {
+  .app-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .rail {
+    padding: 16px 12px 14px;
+    gap: 14px;
+  }
+
+  .brand {
+    padding-bottom: 16px;
+  }
+
+  .brand img {
+    width: 104px;
+    height: 104px;
+  }
+
+  .brand strong {
+    font-size: 28px;
+  }
+
+  .brand span {
+    font-size: 16px;
+    letter-spacing: 4px;
+  }
+
+  .nav-item {
+    min-height: 46px;
+    padding-left: 48px;
+    font-size: 16px;
+  }
+
+  .rail-status {
+    min-height: 104px;
+    padding: 12px;
+  }
+
+  .rail-status strong {
+    min-height: 36px;
+    font-size: 18px;
+  }
+
+  .main {
+    padding: 20px 18px 18px;
+    gap: 12px;
+  }
+
+  .topbar {
+    min-height: 54px;
+    grid-template-columns: 42px minmax(0, 1fr) minmax(220px, 310px);
+  }
+
+  .page-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .topbar h1 {
+    font-size: 29px;
+  }
+
+  .view {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .list-panel,
+  .detail-panel {
+    padding: 14px;
+  }
+
+  .detail-panel {
+    grid-template-rows: auto minmax(262px, 1fr) minmax(128px, 0.46fr);
+    gap: 10px;
+  }
+
+  .detail-roster.roster-v5 {
+    max-height: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .roster-group {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .roster-group-grid {
+    grid-auto-rows: minmax(28px, auto);
+    gap: 3px;
+  }
+
+  .roster-v5 .detail-player {
+    min-height: 28px;
+    grid-template-columns: 24px minmax(0, 1fr) 20px;
+    gap: 5px;
+    padding: 2px 5px;
+  }
+
+  .roster-v5 .detail-player .portrait {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+  }
+
+  .roster-v5 .detail-player strong {
+    font-size: 11px;
+  }
+
+  .roster-v5 .detail-player small {
+    font-size: 9px;
+  }
+
+  .roster-v5 .detail-player .vote,
+  .roster-v5 .detail-player .vote-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rating-editor.auto-save-editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "player"
+      "vote"
+      "comment"
+      "history"
+      "status";
+    grid-auto-rows: max-content;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  .editor-player {
+    display: grid;
+    gap: 2px;
+  }
+
+  .editor-player strong {
+    font-size: 18px;
+  }
+
+  .editor-player span {
+    font-size: 12px;
+  }
+
+  .rating-editor .vote-toggle {
+    gap: 8px;
+  }
+
+  .rating-editor .vote-choice {
+    min-height: 54px;
+  }
+
+  .rating-editor .vote-choice .vote-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .comment-box textarea,
+  .rating-editor textarea {
+    min-height: 58px;
+    max-height: 66px;
+  }
+
+  .rating-editor .history-panel {
+    min-height: 92px;
+  }
+
+  .rating-editor .history-item {
+    padding: 9px 10px;
+  }
+}
+
+@media (max-width: 960px) {
+  .overlay-teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Final icon pass: keep the titlebar notebook legible instead of a tiny dot. */
+.window-titlebar {
+  height: 40px;
+}
+
+.window-title {
+  gap: 10px;
+}
+
+.window-title img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  image-rendering: auto;
+  transform: translateY(1px);
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 8px rgba(230, 174, 80, 0.42));
+}
+
+/* Metal/leather finishing pass: push the app closer to the generated design board. */
+.app-frame {
+  border-color: rgba(230, 173, 78, 0.9);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 229, 150, 0.2),
+    inset 0 0 0 5px rgba(0, 0, 0, 0.5),
+    inset 0 0 120px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+
+.app-shell {
+  box-shadow:
+    inset 252px 0 0 rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(255, 234, 166, 0.08);
+}
+
+.rail::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 15px 13px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(228, 170, 76, 0.72), transparent 26px) left top / 56px 1px no-repeat,
+    linear-gradient(180deg, rgba(228, 170, 76, 0.72), transparent 26px) left top / 1px 56px no-repeat,
+    linear-gradient(270deg, rgba(228, 170, 76, 0.52), transparent 26px) right bottom / 56px 1px no-repeat,
+    linear-gradient(0deg, rgba(228, 170, 76, 0.52), transparent 26px) right bottom / 1px 56px no-repeat;
+  opacity: 0.7;
+}
+
+.brand {
+  min-height: 206px;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.07), transparent 32%),
+    radial-gradient(circle at 50% 2%, rgba(218, 164, 74, 0.18), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 28%),
+    rgba(0, 0, 0, 0.2);
+}
+
+.brand img {
+  width: 136px;
+  height: 136px;
+}
+
+.nav-item {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 237, 178, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82),
+    inset 0 0 22px rgba(0, 0, 0, 0.26),
+    0 12px 22px rgba(0, 0, 0, 0.24);
+}
+
+.nav-item.active {
+  background:
+    linear-gradient(180deg, rgba(197, 144, 57, 0.98), rgba(94, 62, 24, 0.99)),
+    radial-gradient(circle at 92% 50%, rgba(255, 228, 150, 0.42), transparent 34%),
+    linear-gradient(90deg, rgba(255, 231, 168, 0.18), transparent 58%);
+}
+
+.list-panel,
+.detail-panel,
+.settings-popover,
+.postgame-panel,
+.ingame-panel,
+.overlay-editor,
+.auto-save-editor {
+  border-color: rgba(232, 190, 104, 0.74);
+  background:
+    linear-gradient(180deg, rgba(255, 238, 174, 0.055), transparent 18%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 18%),
+    url("./assets/ui-metal-bg.png") center / cover no-repeat,
+    linear-gradient(180deg, rgba(15, 22, 31, 0.94), rgba(3, 6, 10, 0.985)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.1), transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(218, 164, 74, 0.14), transparent 35%);
+  background-blend-mode: normal, normal, soft-light, normal, normal, normal;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 238, 174, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.94),
+    inset 0 0 0 1px rgba(255, 234, 166, 0.09),
+    inset 0 0 64px rgba(0, 0, 0, 0.4);
+}
+
+.game-card,
+.detail-player,
+.player-record,
+.history-item {
+  border-color: rgba(216, 162, 77, 0.44);
+  background:
+    linear-gradient(180deg, rgba(22, 31, 43, 0.86), rgba(5, 9, 15, 0.94)),
+    linear-gradient(90deg, rgba(232, 190, 104, 0.07), transparent 48%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+    0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.game-card.active,
+.detail-player.active,
+.player-record.active,
+.history-item.current {
+  border-color: rgba(246, 202, 105, 0.98);
+  background:
+    linear-gradient(180deg, rgba(88, 61, 28, 0.94), rgba(31, 22, 14, 0.96)),
+    radial-gradient(circle at 0% 50%, rgba(232, 190, 104, 0.2), transparent 48%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.84),
+    0 0 0 1px rgba(0, 0, 0, 0.68),
+    0 0 20px rgba(218, 164, 74, 0.13);
+}
+
+.top-tools input,
+.settings-popover input,
+.manual-fields input,
+.comment-box textarea,
+.rating-editor textarea {
+  border-color: rgba(226, 190, 114, 0.38);
+  background:
+    linear-gradient(180deg, rgba(0, 3, 7, 0.96), rgba(0, 1, 4, 0.99)),
+    radial-gradient(circle at 100% 0%, rgba(41, 229, 212, 0.08), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 174, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.92),
+    inset 0 0 28px rgba(0, 0, 0, 0.72);
+}
+
+.manual-record-form {
+  padding: 14px;
+  border: 1px solid rgba(218, 164, 74, 0.24);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(9, 14, 21, 0.84), rgba(3, 7, 12, 0.88)),
+    radial-gradient(circle at 100% 0%, rgba(42, 221, 205, 0.07), transparent 30%);
+}
+
+.manual-fields label {
+  color: rgba(210, 221, 230, 0.88);
+}
+
+.manual-record-form textarea {
+  min-height: 120px;
+  max-height: none;
+}
+
+/* v18 usability fixes: real window chrome, tighter history list, and roomier editor. */
+.window-titlebar,
+.window-title {
+  -webkit-app-region: drag;
+  cursor: move;
+}
+
+.window-actions,
+.window-actions button,
+button,
+input,
+textarea,
+select {
+  -webkit-app-region: no-drag;
+}
+
+.window-actions {
+  position: relative;
+  z-index: 30;
+}
+
+.window-actions button {
+  width: 40px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.rail {
+  position: relative;
+  z-index: 12;
+  overflow: visible;
+}
+
+.nav-item.active::after {
+  display: none;
+}
+
+.settings-popover {
+  left: calc(100% + 16px);
+  right: auto;
+  top: auto;
+  bottom: 18px;
+  width: 420px;
+  z-index: 40;
+}
+
+.view {
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.detail-panel {
+  grid-template-rows: auto minmax(280px, 0.98fr) minmax(260px, 0.9fr);
+}
+
+.rating-editor.auto-save-editor {
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.55fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rating-editor.auto-save-editor.is-empty {
+  grid-template-columns: 1fr;
+  grid-template-areas: "player";
+}
+
+.pick-player-empty {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.tiny-portrait {
+  width: 24px;
+  height: 24px;
+  image-rendering: auto;
+}
+
+@media (max-width: 1280px) {
+  .view {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .rating-editor.auto-save-editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "player"
+      "vote"
+      "comment"
+      "history"
+      "status";
+    overflow-y: auto;
+  }
+}
+
+/* v19: compact window layout, tuned for the configured 1220x740 minimum size. */
+.brand > div {
+  display: none;
+}
+
+.brand strong,
+.brand span,
+.brand::after,
+.brand span::after {
+  display: none;
+  content: none;
+}
+
+.brand {
+  padding-bottom: 22px;
+}
+
+.view {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.rating-editor.auto-save-editor {
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.48fr);
+  grid-template-rows: auto 58px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "player player"
+    "vote vote"
+    "comment history"
+    "status history";
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rating-editor.auto-save-editor.is-empty {
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "player";
+}
+
+.auto-save-editor .vote-toggle {
+  min-height: 0;
+}
+
+.rating-editor .comment-box,
+.rating-editor .editor-history {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rating-editor textarea {
+  height: 100%;
+  min-height: 66px;
+  max-height: none;
+}
+
+.rating-editor .history-panel {
+  min-height: 0;
+}
+
+.rating-editor .history-list {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 1280px), (max-height: 780px) {
+  .app-frame {
+    grid-template-rows: 36px minmax(0, 1fr);
+  }
+
+  .window-titlebar {
+    height: 36px;
+  }
+
+  .app-shell {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .rail {
+    padding: 14px 12px 12px;
+    gap: 14px;
+  }
+
+  .rail::before {
+    inset: 8px;
+  }
+
+  .brand {
+    padding: 4px 0 12px;
+  }
+
+  .brand img {
+    width: 116px;
+    height: 116px;
+  }
+
+  .nav-item {
+    min-height: 44px;
+    padding-left: 48px;
+  }
+
+  .rail-status {
+    min-height: 104px;
+    padding: 12px;
+  }
+
+  .main {
+    padding: 16px 18px 14px;
+    gap: 10px;
+  }
+
+  .topbar {
+    min-height: 58px;
+    grid-template-columns: 42px minmax(0, 1fr) minmax(260px, 42%);
+    gap: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 30px;
+  }
+
+  .page-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .top-tools input {
+    height: 42px;
+  }
+
+  .view {
+    grid-template-columns: 286px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .list-panel,
+  .detail-panel {
+    padding: 12px;
+  }
+
+  .panel-head,
+  .detail-head {
+    min-height: 34px;
+  }
+
+  .panel-head h2,
+  .detail-head h2 {
+    font-size: 21px;
+  }
+
+  .game-row {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .game-time {
+    font-size: 18px;
+  }
+
+  .detail-panel {
+    gap: 9px;
+    grid-template-rows: auto minmax(196px, 1fr) minmax(208px, 0.82fr);
+  }
+
+  .detail-roster.roster-v5 {
+    gap: 8px;
+  }
+
+  .roster-group {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .roster-group-grid {
+    grid-auto-rows: minmax(38px, auto);
+    gap: 4px;
+    padding-right: 2px;
+  }
+
+  .roster-v5 .detail-player {
+    min-height: 38px;
+    grid-template-columns: 34px minmax(0, 1fr) 24px;
+    gap: 7px;
+    padding: 4px 6px;
+  }
+
+  .roster-v5 .detail-player .portrait {
+    width: 34px;
+    height: 34px;
+  }
+
+  .roster-v5 .detail-player strong {
+    font-size: 13px;
+  }
+
+  .roster-v5 .detail-player small {
+    font-size: 10px;
+  }
+
+  .roster-v5 .detail-player .vote,
+  .roster-v5 .detail-player .vote-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+  }
+
+  .rating-editor.auto-save-editor {
+    grid-template-columns: minmax(0, 1fr) minmax(168px, 0.44fr);
+    grid-template-rows: auto 50px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "player player"
+      "vote vote"
+      "comment history"
+      "status history";
+    gap: 8px 10px;
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .editor-player {
+    min-height: 24px;
+  }
+
+  .editor-player strong {
+    font-size: 18px;
+  }
+
+  .editor-player span {
+    font-size: 12px;
+  }
+
+  .rating-editor .vote-choice {
+    min-height: 48px;
+  }
+
+  .rating-editor .vote-choice .vote-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .comment-box {
+    gap: 5px;
+  }
+
+  .comment-box textarea,
+  .rating-editor textarea {
+    min-height: 58px;
+  }
+
+  .history-panel {
+    padding: 8px;
+  }
+
+  .history-title {
+    min-height: 22px;
+  }
+
+  .history-item {
+    padding: 7px 8px;
+  }
+}
+
+/* Runtime smoke fix: keep overlay content inside small captured windows. */
+.overlay-body,
+#overlay-root {
+  overflow: hidden;
+}
+
+.loading-screen {
+  overflow: hidden;
+}
+
+.loading-v3 {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.loading-row,
+.loading-card {
+  min-height: 0;
+}
+
+.loading-card .portrait {
+  min-height: clamp(82px, 18vh, 128px);
+}
+
+.loading-history {
+  min-height: 0;
+  max-height: clamp(52px, 15vh, 96px);
+  overflow-y: auto;
+}
+
+@media (max-height: 620px) {
+  .loading-screen {
+    padding: 18px 24px;
+  }
+
+  .loading-v3 {
+    gap: 14px;
+  }
+
+  .loading-row {
+    gap: 10px;
+  }
+
+  .loading-name {
+    padding: 6px 8px;
+  }
+
+  .loading-card .portrait {
+    min-height: 76px;
+  }
+
+  .loading-history {
+    max-height: 56px;
+    padding: 6px 8px;
+  }
+
+  .loading-history-item:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .overlay-teams {
+    min-height: 0;
+    overflow-y: auto;
+    grid-auto-rows: minmax(176px, max-content);
+  }
+
+  .overlay-teams .vote-group {
+    min-height: 176px;
+  }
+}
+
+/* Detail layout pass: stack ally/enemy on the left, keep evaluation on the right. */
+.detail-panel {
+  grid-template-columns: minmax(270px, 0.78fr) minmax(320px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "roster editor";
+}
+
+.detail-panel .detail-head {
+  grid-area: head;
+}
+
+.detail-roster.roster-v5 {
+  grid-area: roster;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  overflow: hidden;
+}
+
+.rating-editor.auto-save-editor {
+  grid-area: editor;
+  min-height: 0;
+}
+
+.roster-v5 .roster-group-grid {
+  overflow-y: auto;
+}
+
+@media (max-width: 1240px) {
+  .detail-panel {
+    grid-template-columns: minmax(250px, 0.72fr) minmax(300px, 1fr);
+  }
+}
+
+/* v22: laptop-fit game detail layout and stacked rating editor. */
+.main {
+  gap: 8px;
+}
+
+.topbar {
+  min-height: 54px;
+  grid-template-columns: 38px minmax(0, 1fr) minmax(260px, 420px);
+  gap: 12px;
+}
+
+.page-mark {
+  width: 38px;
+  height: 38px;
+}
+
+.page-mark::before,
+.page-mark::after {
+  left: 11px;
+  right: 11px;
+  top: 13px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.topbar p {
+  display: none;
+}
+
+.view {
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.detail-panel {
+  grid-template-columns: minmax(254px, 0.48fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+}
+
+.detail-panel .detail-head {
+  min-height: 40px;
+}
+
+.detail-panel .detail-head h2 {
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+.detail-roster.roster-v5 {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.roster-v5 .roster-group {
+  overflow: hidden;
+  padding: 8px;
+  gap: 5px;
+}
+
+.roster-v5 .roster-group-title {
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.roster-v5 .roster-group-grid {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 4px;
+  overflow: hidden;
+  padding-right: 0;
+}
+
+.roster-v5 .detail-player {
+  min-height: 0;
+  height: 100%;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 3px 6px;
+}
+
+.roster-v5 .detail-player .portrait {
+  width: 32px;
+  height: 32px;
+}
+
+.roster-v5 .player-line {
+  gap: 1px;
+}
+
+.roster-v5 .detail-player strong {
+  font-size: 13px;
+  line-height: 1.05;
+}
+
+.roster-v5 .detail-player small {
+  font-size: 10px;
+  line-height: 1.05;
+}
+
+.roster-v5 .detail-player .copy-name {
+  min-width: 32px;
+  height: 20px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+
+.roster-v5 .detail-player .vote,
+.roster-v5 .detail-player .vote-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+}
+
+.rating-editor.auto-save-editor {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 66px auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "player"
+    "vote"
+    "comment"
+    "history"
+    "status";
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.rating-editor.auto-save-editor.is-empty {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "player";
+}
+
+.rating-editor .editor-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name copy"
+    "stats stats";
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 46px;
+}
+
+.rating-editor .editor-player-name,
+.rating-editor .editor-player strong {
+  grid-area: name;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.rating-editor .copy-name-button {
+  grid-area: copy;
+}
+
+.rating-editor .editor-player-stats,
+.rating-editor .editor-player span {
+  grid-area: stats;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.1;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.rating-editor .vote-toggle {
+  min-height: 0;
+  height: 66px;
+}
+
+.rating-editor .vote-choice {
+  min-height: 0;
+  height: 100%;
+}
+
+.rating-editor .vote-choice .vote-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.rating-editor .comment-box {
+  gap: 4px;
+  min-height: 0;
+}
+
+.rating-editor textarea {
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+}
+
+.rating-editor .history-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rating-editor .history-title {
+  min-height: 24px;
+}
+
+.rating-editor .history-list {
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.rating-editor .history-item {
+  padding: 7px 8px;
+}
+
+.rating-editor .history-item-head {
+  justify-content: flex-start;
+}
+
+@media (max-width: 1240px), (max-height: 740px) {
+  .app-frame {
+    grid-template-rows: 34px minmax(0, 1fr);
+  }
+
+  .window-titlebar {
+    height: 34px;
+  }
+
+  .app-shell {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+
+  .rail {
+    padding: 10px 10px 10px;
+    gap: 10px;
+  }
+
+  .brand {
+    padding: 0 0 10px;
+  }
+
+  .brand img {
+    width: 104px;
+    height: 104px;
+  }
+
+  .nav-item {
+    min-height: 40px;
+    padding-left: 44px;
+  }
+
+  .rail-status {
+    min-height: 92px;
+    padding: 10px;
+  }
+
+  .main {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .topbar {
+    min-height: 48px;
+    grid-template-columns: 34px minmax(0, 1fr) minmax(220px, 40%);
+    gap: 10px;
+  }
+
+  .page-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .page-mark::before,
+  .page-mark::after {
+    left: 10px;
+    right: 10px;
+    top: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 25px;
+  }
+
+  .top-tools input {
+    height: 38px;
+  }
+
+  .view {
+    grid-template-columns: 238px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .list-panel,
+  .detail-panel {
+    padding: 10px;
+  }
+
+  .panel-head,
+  .detail-head {
+    min-height: 30px;
+  }
+
+  .panel-head h2,
+  .detail-head h2 {
+    font-size: 19px;
+  }
+
+  .game-row {
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .game-time {
+    font-size: 17px;
+  }
+
+  .game-roster {
+    min-height: 22px;
+  }
+
+  .tiny-portrait {
+    width: 22px;
+    height: 22px;
+  }
+
+  .detail-panel {
+    grid-template-columns: minmax(232px, 0.46fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .detail-roster.roster-v5 {
+    gap: 6px;
+  }
+
+  .roster-v5 .roster-group {
+    padding: 7px;
+    gap: 4px;
+  }
+
+  .roster-v5 .detail-player {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 2px 5px;
+  }
+
+  .roster-v5 .detail-player .portrait {
+    width: 28px;
+    height: 28px;
+  }
+
+  .roster-v5 .detail-player strong {
+    font-size: 12px;
+  }
+
+  .roster-v5 .detail-player small {
+    font-size: 9px;
+  }
+
+  .roster-v5 .detail-player .copy-name {
+    min-width: 28px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .roster-v5 .detail-player .vote,
+  .roster-v5 .detail-player .vote-icon {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+  }
+
+  .rating-editor.auto-save-editor {
+    grid-template-rows: auto 56px auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .rating-editor .editor-player {
+    min-height: 40px;
+  }
+
+  .rating-editor .editor-player-name,
+  .rating-editor .editor-player strong {
+    font-size: 17px;
+  }
+
+  .rating-editor .editor-player-stats,
+  .rating-editor .editor-player span {
+    font-size: 12px;
+  }
+
+  .rating-editor .vote-toggle {
+    height: 56px;
+  }
+
+  .rating-editor .vote-choice .vote-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rating-editor textarea {
+    height: 58px;
+    min-height: 58px;
+    max-height: 58px;
+  }
+
+  .history-panel {
+    padding: 7px;
+  }
+
+  .history-item {
+    padding: 6px 7px;
+  }
+}
+
+/* v23: postgame overlay sync with main detail rules. */
+.postgame-panel .panel-head {
+  min-height: 56px;
+  padding-block: 8px;
+}
+
+.postgame-panel .panel-head h2 {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.postgame-panel .overlay-content-v2 {
+  grid-template-columns: minmax(430px, 1fr) minmax(360px, 0.95fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.postgame-panel .overlay-teams {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 8px;
+  overflow: hidden;
+}
+
+.postgame-panel .overlay-teams .vote-group {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 5px;
+  padding: 8px;
+}
+
+.postgame-panel .vote-group-title {
+  min-height: 18px;
+  line-height: 1;
+}
+
+.postgame-panel .vote-player-grid {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 5px;
+  overflow: hidden;
+  padding-right: 0;
+}
+
+.postgame-panel .vote-player {
+  min-height: 0;
+  height: 100%;
+  grid-template-columns: 36px minmax(0, 1fr) 24px;
+  gap: 7px;
+  padding: 4px 7px;
+}
+
+.postgame-panel .vote-player .portrait {
+  width: 36px;
+  height: 36px;
+}
+
+.postgame-panel .vote-player strong {
+  font-size: 15px;
+  line-height: 1.05;
+}
+
+.postgame-panel .vote-player small {
+  font-size: 12px;
+  line-height: 1.05;
+}
+
+.postgame-panel .vote-player > .vote,
+.postgame-panel .vote-player > .vote .vote-icon {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+}
+
+.postgame-panel .overlay-editor {
+  grid-template-rows: auto 66px auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.postgame-panel .overlay-editor:not(:has(.history-panel)) {
+  grid-template-rows: auto 72px minmax(92px, 1fr) auto;
+}
+
+.postgame-panel .overlay-editor .editor-player {
+  min-height: 42px;
+}
+
+.postgame-panel .overlay-editor .editor-player strong {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.postgame-panel .overlay-editor .editor-player span {
+  font-size: 13px;
+}
+
+.postgame-panel .overlay-editor .vote-toggle {
+  min-height: 0;
+  height: 66px;
+}
+
+.postgame-panel .overlay-editor .vote-choice {
+  min-height: 0;
+  height: 100%;
+}
+
+.postgame-panel .overlay-editor .vote-choice .vote-icon {
+  width: 46px;
+  height: 46px;
+}
+
+.postgame-panel .overlay-editor textarea {
+  min-height: 76px;
+  max-height: 96px;
+}
+
+.postgame-panel .overlay-editor .history-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.postgame-panel .overlay-editor .history-list {
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px), (max-height: 660px) {
+  .postgame-panel .panel-head {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+
+  .postgame-panel .panel-head h2 {
+    font-size: 21px;
+  }
+
+  .postgame-panel .overlay-content-v2 {
+    grid-template-columns: minmax(330px, 1fr) minmax(300px, 0.92fr);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .postgame-panel .overlay-teams {
+    gap: 6px;
+  }
+
+  .postgame-panel .overlay-teams .vote-group {
+    padding: 7px;
+    gap: 4px;
+  }
+
+  .postgame-panel .vote-player-grid {
+    gap: 4px;
+  }
+
+  .postgame-panel .vote-player {
+    grid-template-columns: 30px minmax(0, 1fr) 20px;
+    gap: 6px;
+    padding: 3px 6px;
+  }
+
+  .postgame-panel .vote-player .portrait {
+    width: 30px;
+    height: 30px;
+  }
+
+  .postgame-panel .vote-player strong {
+    font-size: 13px;
+  }
+
+  .postgame-panel .vote-player small {
+    font-size: 10px;
+  }
+
+  .postgame-panel .vote-player > .vote,
+  .postgame-panel .vote-player > .vote .vote-icon {
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+  }
+
+  .postgame-panel .overlay-editor {
+    grid-template-rows: auto 56px auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .postgame-panel .overlay-editor:not(:has(.history-panel)) {
+    grid-template-rows: auto 58px minmax(78px, 1fr) auto;
+  }
+
+  .postgame-panel .overlay-editor .vote-toggle {
+    height: 56px;
+  }
+
+  .postgame-panel .overlay-editor .vote-choice .vote-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .postgame-panel .overlay-editor textarea {
+    min-height: 60px;
+    max-height: 76px;
+  }
+}
+
+/* v24: show copy as a hover-only icon beside player names. */
+.copy-name {
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 0;
+}
+
+.roster-v5 .detail-player .copy-name {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 0;
+}
+
+.roster-v5 .detail-player .copy-name::before,
+.roster-v5 .detail-player .copy-name::after {
+  width: 8px;
+  height: 10px;
+}
+
+.record-row .copy-name,
+.detail-head .copy-name,
+.rating-editor .copy-name {
+  justify-self: end;
+}
+
+@media (max-width: 1240px), (max-height: 740px) {
+  .roster-v5 .detail-player .copy-name {
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+  }
+
+  .roster-v5 .detail-player .copy-name::before,
+  .roster-v5 .detail-player .copy-name::after {
+    width: 7px;
+    height: 9px;
+  }
+}
+
+/* v25: wording/layout polish from hands-on QA. */
+.game-row:hover,
+.record-row:hover,
+.detail-player:hover,
+.vote-player:hover,
+.timeline-item.is-jumpable:hover {
+  transform: none;
+}
+
+.player-name-line,
+.editor-player-name-wrap {
+  min-width: 0;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+  justify-content: start;
+  gap: 5px;
+}
+
+.player-name-line strong,
+.editor-player-name-wrap strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-player,
+.record-row {
+  align-items: center;
+}
+
+.detail-player {
+  overflow: visible;
+}
+
+.detail-player .portrait,
+.detail-player .player-line,
+.detail-player .player-actions {
+  align-self: center;
+}
+
+.detail-player .player-line,
+.record-row > span {
+  align-content: center;
+}
+
+.player-actions {
+  justify-self: end;
+  align-self: center;
+  display: inline-grid;
+  align-items: center;
+}
+
+.copy-name,
+.roster-v5 .detail-player .copy-name,
+.record-row .copy-name,
+.detail-head .copy-name,
+.rating-editor .copy-name {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(188, 201, 212, 0.82);
+  margin-left: 5px;
+}
+
+.copy-name:hover,
+.copy-name:focus-visible,
+.copy-name.copied {
+  border-color: transparent;
+  background: rgba(37, 238, 218, 0.1);
+  box-shadow: none;
+  color: #25eeda;
+}
+
+.update-check-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(218, 164, 74, 0.34);
+  border-radius: 5px;
+  color: #fff3d8;
+  background: rgba(8, 14, 21, 0.72);
+}
+
+.update-check-button[hidden] {
+  display: none !important;
+}
+
+.update-check-button:hover,
+.update-check-button:focus-visible {
+  border-color: rgba(244, 204, 118, 0.7);
+  background: rgba(34, 28, 18, 0.82);
+}
+
+.update-check-button small {
+  color: #f4cc76;
+  font-size: 11px;
+}
+
+.update-check-button.is-ready {
+  border-color: rgba(244, 204, 118, 0.88);
+  color: #fff8e9;
+  background: linear-gradient(180deg, rgba(172, 116, 31, 0.94), rgba(112, 68, 13, 0.96));
+  box-shadow: inset 0 0 16px rgba(255, 221, 146, 0.12), 0 0 14px rgba(193, 132, 38, 0.18);
+}
+
+.update-check-button.is-ready small {
+  color: #fff1c8;
+}
+
+.update-check-button.is-busy {
+  cursor: progress;
+  opacity: 0.78;
+}
+
+.copy-name {
+  transform: none;
+}
+
+.detail-player:hover .copy-name,
+.detail-player:focus-visible .copy-name,
+.detail-player:focus-within .copy-name,
+.player-line:hover .copy-name,
+.player-name-line:hover .copy-name,
+.record-row:hover .copy-name,
+.record-row:focus-visible .copy-name,
+.record-row:focus-within .copy-name,
+.record-row > span:hover .copy-name,
+.editor-player:hover .copy-name,
+.editor-player:focus-within .copy-name,
+.editor-player-name-wrap:hover .copy-name,
+.detail-head:hover .copy-name,
+.detail-head:focus-within .copy-name,
+.detail-head .player-name-line:hover .copy-name {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.rating-editor .editor-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "stats";
+  align-items: start;
+  justify-content: stretch;
+  justify-items: start;
+  gap: 5px;
+  min-height: 48px;
+  text-align: left;
+}
+
+.rating-editor .editor-player .editor-player-name-wrap {
+  grid-area: name;
+  justify-self: start;
+  max-width: 100%;
+}
+
+.rating-editor .copy-name-button {
+  grid-area: auto;
+  justify-self: start;
+}
+
+.rating-editor .editor-player .editor-player-stats {
+  grid-area: stats;
+  justify-self: start;
+  min-width: 0;
+  color: rgba(188, 201, 212, 0.92);
+  font-size: 13px;
+  line-height: 1.1;
+}
+
+.rating-editor .editor-player .editor-player-name,
+.rating-editor .editor-player .editor-player-name-wrap strong {
+  font-size: 22px;
+  line-height: 1.08;
+}
+
+.postgame-panel .overlay-content-v2,
+.ingame-panel .overlay-content-v2 {
+  grid-template-columns: minmax(430px, 1fr) minmax(360px, 0.95fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.postgame-panel .overlay-teams,
+.ingame-panel .overlay-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.postgame-panel .overlay-teams .vote-group,
+.ingame-panel .overlay-teams .vote-group {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px;
+}
+
+.postgame-panel .vote-player-grid,
+.ingame-panel .vote-player-grid {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: 54px;
+  gap: 6px;
+  overflow: hidden;
+  padding-right: 0;
+}
+
+.postgame-panel .vote-player,
+.ingame-panel .vote-player {
+  min-height: 54px;
+  height: 54px;
+  grid-template-columns: 42px minmax(0, 1fr) 28px;
+  gap: 9px;
+  padding: 6px 9px;
+  align-items: center;
+}
+
+.postgame-panel .vote-player .portrait,
+.ingame-panel .vote-player .portrait {
+  width: 42px;
+  height: 42px;
+}
+
+.postgame-panel .vote-player strong,
+.ingame-panel .vote-player strong {
+  font-size: 17px;
+  line-height: 1.08;
+}
+
+.postgame-panel .vote-player small,
+.ingame-panel .vote-player small {
+  font-size: 13px;
+  line-height: 1.08;
+}
+
+.postgame-panel .vote-player > .vote,
+.ingame-panel .vote-player > .vote,
+.postgame-panel .vote-player > .vote .vote-icon,
+.ingame-panel .vote-player > .vote .vote-icon {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+}
+
+.rating-editor.auto-save-editor:not(:has(.editor-history)) {
+  grid-template-rows: auto 66px minmax(92px, auto) minmax(0, 1fr) auto;
+}
+
+.rating-editor .comment-box {
+  width: 100%;
+}
+
+.rating-editor textarea {
+  width: 100%;
+}
+
+.rating-editor .history-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: start;
+}
+
+.rating-editor .history-title {
+  align-self: start;
+  min-height: 0;
+  margin-bottom: 6px;
+}
+
+.rating-editor .history-list {
+  align-content: start;
+}
+
+.rating-editor .history-empty {
+  align-self: start;
+  justify-self: start;
+}
+
+.pick-player-empty {
+  place-items: initial;
+  place-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.pick-player-empty strong,
+.pick-player-empty span {
+  justify-self: center;
+}
+
+.rating-editor.auto-save-editor.is-identity-locked,
+.overlay-editor.is-identity-locked {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+  align-content: start;
+}
+
+.identity-unavailable {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  width: 100%;
+  padding: 22px 24px;
+}
+
+.identity-unavailable strong {
+  color: #fff2dd;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.identity-unavailable p {
+  max-width: 640px;
+  margin: 0;
+  color: rgba(190, 204, 216, 0.88);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.identity-manual-add {
+  min-height: 42px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border: 1px solid rgba(235, 190, 96, 0.72);
+  border-radius: 6px;
+  color: #fff2dd;
+  background: linear-gradient(180deg, rgba(178, 120, 35, 0.96), rgba(106, 66, 15, 0.98));
+}
+
+.timeline {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  justify-content: stretch;
+  width: 100%;
+}
+
+.timeline-item {
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
+
+.timeline-item.is-jumpable {
+  width: 100%;
+}
+
+.view-players .detail-panel {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.view-players .detail-panel .detail-head,
+.view-players .detail-panel .timeline {
+  grid-area: auto;
+  grid-column: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.manual-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+.manual-record-dialog {
+  width: min(720px, calc(100vw - 48px));
+  max-height: min(680px, calc(100vh - 48px));
+  grid-template-rows: auto auto 76px minmax(120px, 1fr) auto auto;
+  gap: 14px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.manual-dialog-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.manual-dialog-head h2 {
+  color: #fff4df;
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.manual-dialog-head span {
+  display: block;
+  margin-top: 6px;
+  color: rgba(180, 194, 207, 0.94);
+}
+
+.manual-close {
+  width: 36px;
+  height: 36px;
+}
+
+.manual-record-dialog .manual-fields {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.42fr);
+}
+
+.manual-record-dialog .vote-toggle {
+  height: 76px;
+  min-height: 0;
+}
+
+.manual-record-dialog .vote-choice {
+  height: 100%;
+  min-height: 0;
+}
+
+.manual-record-dialog textarea {
+  min-height: 120px;
+  max-height: none;
+}
+
+.manual-record-dialog .manual-actions {
+  grid-template-columns: 140px minmax(0, 1fr);
+}
+
+@media (max-width: 1240px), (max-height: 740px) {
+  .rating-editor.auto-save-editor:not(:has(.editor-history)) {
+    grid-template-rows: auto 56px minmax(76px, auto) minmax(0, 1fr) auto;
+  }
+
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .manual-record-dialog {
+    width: min(640px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    grid-template-rows: auto auto 62px minmax(96px, 1fr) auto auto;
+    padding: 14px;
+  }
+}
+
+/* v27: copy feedback, settings toggles, and manual record polish. */
+.copy-name:hover,
+.copy-name:focus-visible {
+  color: rgba(188, 201, 212, 0.9);
+  background: transparent;
+}
+
+.copy-name.copied {
+  opacity: 1;
+  pointer-events: auto;
+  color: #f4cc76 !important;
+  background: transparent !important;
+}
+
+.copy-name.copied::before,
+.copy-name.copied::after {
+  border-color: #f4cc76;
+}
+
+.setting-row input:checked {
+  border-color: rgba(244, 204, 118, 0.82);
+  background: linear-gradient(180deg, rgba(177, 124, 43, 0.9), rgba(95, 61, 20, 0.92));
+}
+
+.setting-row input:checked::before {
+  background: #ffe0a0;
+  box-shadow: 0 0 10px rgba(244, 204, 118, 0.38);
+}
+
+.rating-editor .editor-player {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "stats";
+  justify-items: start;
+  text-align: left;
+}
+
+.rating-editor .editor-player .editor-player-title-line {
+  grid-area: name;
+  justify-self: start;
+  max-width: 100%;
+}
+
+.rating-editor .editor-player .editor-player-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rating-editor .editor-player .editor-player-stats {
+  grid-area: stats;
+  justify-self: start;
+}
+
+/* v28: force editor title into name + copy icon order. */
+.rating-editor .editor-player .editor-player-title-line {
+  display: flex !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  justify-self: start !important;
+  gap: 6px !important;
+  overflow: visible !important;
+  text-align: left !important;
+}
+
+.rating-editor .editor-player .editor-player-name {
+  order: 1 !important;
+  flex: 0 1 auto !important;
+  max-width: calc(100% - 32px) !important;
+  text-align: left !important;
+}
+
+.rating-editor .editor-player .copy-name-button {
+  order: 2 !important;
+  position: static !important;
+  grid-area: auto !important;
+  justify-self: auto !important;
+  align-self: center !important;
+  margin-left: 2px !important;
+  transform: none !important;
+}
+
+/* Postgame roster: all nine players share the available height without scrolling. */
+.postgame-panel .overlay-content-v2 {
+  grid-template-columns: minmax(280px, 0.86fr) minmax(300px, 1fr) !important;
+}
+
+.postgame-panel .overlay-teams {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 4fr) minmax(0, 5fr) !important;
+  grid-auto-rows: minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+}
+
+.postgame-panel .overlay-teams .vote-group {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  grid-template-rows: 18px minmax(0, 1fr) !important;
+  gap: 4px !important;
+  padding: 6px 7px !important;
+  overflow: hidden !important;
+}
+
+.postgame-panel .vote-player-grid {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  grid-template-rows: repeat(var(--player-count, 5), minmax(0, 1fr)) !important;
+  grid-auto-rows: minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  gap: 4px !important;
+  padding-right: 0 !important;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+}
+
+.postgame-panel .vote-player {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  grid-template-columns: 42px minmax(0, 1fr) 26px !important;
+  gap: 7px !important;
+  padding: 3px 7px !important;
+}
+
+.postgame-panel .vote-player .portrait {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+.postgame-panel .vote-player strong {
+  font-size: 15px !important;
+  line-height: 1.05 !important;
+}
+
+.postgame-panel .vote-player small {
+  font-size: 12px !important;
+  line-height: 1.05 !important;
+}
+
+@media (max-height: 720px) {
+  .postgame-panel .panel-head {
+    min-height: 50px !important;
+  }
+
+  .postgame-panel .overlay-content-v2 {
+    height: calc(100% - 50px) !important;
+    padding: 8px !important;
+  }
+
+  .postgame-panel .overlay-teams {
+    gap: 6px !important;
+  }
+
+  .postgame-panel .overlay-teams .vote-group {
+    padding: 5px 6px !important;
+    gap: 3px !important;
+  }
+
+  .postgame-panel .vote-player-grid {
+    gap: 3px !important;
+  }
+
+  .postgame-panel .vote-player {
+    grid-template-columns: 38px minmax(0, 1fr) 24px !important;
+    padding: 2px 6px !important;
+  }
+
+  .postgame-panel .vote-player .portrait {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+.about-link {
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 28px;
+  border: 0;
+  padding: 4px 0;
+  color: #8f9eac;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-meta {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-version {
+  flex: 0 0 auto;
+  color: #71808e;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+  color: #e0b85f;
+  outline: none;
+}
+
+.about-dialog {
+  width: min(560px, calc(100vw - 40px));
+  border: 1px solid rgba(198, 151, 57, 0.72);
+  background: #071019;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.58);
+}
+
+.about-content {
+  padding: 6px 24px 26px;
+}
+
+.about-content h3 {
+  margin: 20px 0 7px;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.about-content p {
+  margin: 0;
+  color: #aebdca;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.about-content .about-url {
+  margin-top: 18px;
+  color: #d9b866;
+}
+
+.setting-language-row {
+  display: grid;
+  gap: 6px;
+  color: rgba(214, 224, 231, 0.9);
+  font-size: 13px;
+}
+
+.setting-language-row select {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 28px 0 9px;
+  border: 1px solid rgba(226, 190, 114, 0.42);
+  border-radius: 5px;
+  color: #f5eddd;
+  background: #080d13;
+  font: inherit;
+}
+
+.setting-language-row select:focus-visible {
+  outline: 2px solid rgba(39, 216, 199, 0.72);
+  outline-offset: 2px;
+}

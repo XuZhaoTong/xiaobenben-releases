@@ -1,16 +1,16 @@
 # XiaoBenBen / 小本本
 
-> A local Windows player-notes utility for League of Legends. It records human players from the current match, lets the user add private positive, negative and text notes, and exposes previous encounters through Xbox Game Bar.
+> Remember players from League of Legends matches and recognize them when they appear again. XiaoBenBen stores private notes locally, alerts only when the current roster matches an existing record, and brings earlier encounters into the Xbox Game Bar overlay.
 
 ## Core facts
 
 - Official names: XiaoBenBen; 小本本.
-- Category: free Windows utility for private League of Legends player notes.
+- Category: free Windows utility for private League of Legends player notes and repeat-encounter reminders.
 - Supported system: Windows 10 and Windows 11 x64.
 - Records remain on the user's PC; there is no account, note server, telemetry or public reputation database.
 - The app reads local League Client / Live Client APIs. It does not read game memory, inject code, hook rendering or bypass Vanguard.
 - Bot matches are excluded. Windows notifications are sent only when a current roster contains a player with an existing local record.
-- Win+G opens the Xbox Game Bar widget for reviewing the current roster and prior notes.
+- Win+G opens the Xbox Game Bar widget with current champion portraits, the current roster and prior notes.
 
 ## What it does not do
 
@@ -26,7 +26,7 @@
 - [Guides](https://xiaobenben.vercel.app/en/learn): How roster capture, Game Bar, privacy and compatibility work.
 - [Privacy](https://xiaobenben.vercel.app/en/privacy.html): Data handling and security boundaries.
 - [GitHub](https://github.com/XuZhaoTong/xiaobenben-releases): Releases and issue tracker.
-- [Windows installer](https://get.microsoft.com/installer/download/9NZZVHRJPWFK?referrer=appbadge&source=xiaobenben.vercel.app): Current direct-download release.
+- [Windows installer](https://github.com/XuZhaoTong/xiaobenben-releases/releases/latest/download/xiaobenben_0.4.6_x64-setup.exe): Current direct-download release.
 
 ## Languages
 
