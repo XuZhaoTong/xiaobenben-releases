@@ -2,7 +2,7 @@
 
 小本本是一个 Windows 本地《英雄联盟》玩家记录工具。它自动记录真人对局中的其他玩家，让你留下私人夯、拉与文字评价；再次遇到记录过的人时，可以通过 Windows 提醒和 `Win+G` 回看以前的相遇。
 
-[官网下载](https://xiaobenben.vercel.app) · [最新版本](https://github.com/XuZhaoTong/xiaobenben-releases/releases/latest) · [反馈问题](https://github.com/XuZhaoTong/xiaobenben-releases/issues)
+项目于 2026-10-10 暂停维护并下架。官网已暂停，安装包版本改为草稿保存，源码保留在 main 分支并归档。恢复开发说明见 [ARCHIVE.md](ARCHIVE.md)。
 
 ## 特点
 
