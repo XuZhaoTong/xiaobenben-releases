@@ -1,8 +1,8 @@
 # Third-party notices
 
-The MIT License in this repository applies to XiaoBenBen's original source
-code. It does not grant rights to third-party names, trademarks, artwork,
-fonts, icons, game data or other assets.
+The MIT + No Capture License (MITNC-1.1) applies to XiaoBenBen's original
+source code. It does not grant rights to third-party names, trademarks,
+artwork, fonts, icons, game data or other assets.
 
 ## Riot Games and League of Legends
 
@@ -17,8 +17,7 @@ registered trademarks of Riot Games, Inc.
 
 League of Legends champion images and public game data may be loaded from Riot
 Data Dragon at runtime or used in product screenshots. Those materials remain
-the property of Riot Games and are not licensed under this repository's MIT
-License.
+the property of Riot Games and are not covered by MITNC-1.1.
 
 ## Other dependencies
 

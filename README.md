@@ -62,4 +62,6 @@ Updater 私钥不在仓库中。未使用商业代码签名证书，因此 Windo
 
 ## 许可
 
-源代码采用 [MIT License](LICENSE)。游戏名称、英雄图像及其他第三方素材归各自权利人所有，不包含在 MIT 授权范围内。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+小本本的原创源代码采用 [MIT + No Capture License（MITNC-1.1）](LICENSE)。该许可允许符合条件的用户商用，对特定 AI 机构的使用设有限制。此前按 [MIT 许可](https://github.com/XuZhaoTong/xiaobenben-releases/blob/4f22d770cc972cba010f9b0413ca796fd1439804/LICENSE) 发布的版本仍适用原条款。
+
+游戏名称、英雄图像及其他第三方素材归各自权利人所有，不在上述授权范围内。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
